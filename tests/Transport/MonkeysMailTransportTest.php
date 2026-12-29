@@ -80,8 +80,9 @@ class MonkeysMailTransportTest extends TestCase
         $transport->expects($this->once())
             ->method('makeRequest')
             ->with($this->callback(function (array $payload) {
-                return $payload['from']['email'] === 'no-reply@monkeys.cloud' &&
-                    $payload['to'] === ['to@example.com'] &&
+                return $payload['from'] === 'no-reply@monkeys.cloud' &&
+                    $payload['from_name'] === 'Support' &&
+                    $payload['to'] === 'to@example.com' &&
                     $payload['subject'] === 'Test Subject' &&
                     $payload['html'] === '<h1>Hello</h1>' &&
                     $payload['tracking']['opens'] === true;
